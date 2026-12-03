@@ -79,5 +79,6 @@ Thanksgiving break
 #   title | side 1 photo | side 2 photo | side 1 topic | side 2 topic
 # The two topics at the end are optional - leave them off and the
 # captions say DISCUSSION and TRACKING THEMES/MOTIFS like always.
+Meeting #3 - 3 December 2026 | assets/meeting3-side1.jpg | assets/meeting3-side2.jpg | FUNCTION & EFFECT (PAGE 1) | FUNCTION & EFFECT (PAGE 2)
 Meeting #2 - 19 November 2026 | assets/meeting2-side1.jpg | assets/meeting2-side2.jpg | DISCUSSION | ILLUSTRATION
 Meeting #1 - 12 November 2026 | assets/meeting1-side1.jpg | assets/meeting1-side2.jpg
