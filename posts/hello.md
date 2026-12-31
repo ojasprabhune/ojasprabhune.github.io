@@ -9,17 +9,11 @@ render automatically on the site.
 
 1. Create a new `.md` file in the `posts/` folder
 2. Write your content in Markdown (see below for what's supported)
-3. Add a link to it from any page using:
+3. Add a link to it on the writing page (`pages/writing.html`):
 
 ```html
-<a href="post.html?src=../posts/your-file.md&page=hobbies" class="post-card">
-  ...
-</a>
+<a href="post.html?src=../posts/your-file.md">your title</a>
 ```
-
-The `&page=hobbies` part tells the post page which color accent to use (matches
-the page you're linking from). Use `page=research` or `page=about` for those
-sections.
 
 ## What Markdown supports
 

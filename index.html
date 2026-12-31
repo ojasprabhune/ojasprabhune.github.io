@@ -1,44 +1,40 @@
 <!DOCTYPE html>
-<html lang="en" data-page="home">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ojasprabhune</title>
-  <meta name="description" content="ojasprabhune — writing, photography, crochet, and other things." />
-
-  <link rel="stylesheet" href="css/reset.css" />
-  <link rel="stylesheet" href="css/fonts.css" />
-  <link rel="stylesheet" href="css/global.css" />
-  <link rel="stylesheet" href="css/home.css" />
-
-  <!-- Theme runs in <head> to prevent flash of unstyled content -->
-  <script src="js/theme.config.js"></script>
-  <script src="js/theme.js"></script>
+  <meta name="theme-color" content="#000000" />
+  <title>ojas prabhune</title>
+  <meta name="description" content="cubing, crochet, photography, writing, lifefolders" />
+  <link rel="stylesheet" href="https://use.typekit.net/hck5xcw.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <noscript><style>.more[hidden] { display: block; }</style></noscript>
 </head>
-<body>
+<body class="home">
 
-  <main class="home">
-    <!-- Wrapper handles absolute centering; canvas draws the noisy oval -->
-    <div class="grain-oval-wrap" aria-hidden="true">
-      <canvas class="grain-oval" id="grainOval"></canvas>
-    </div>
-    <h1 class="home-name">ojasprabhune</h1>
+  <h1 class="name">ojas prabhune</h1>
+
+  <!-- Each <li> is one line of the list. A <button> opens the <div> under it,
+       so change the words in the <div> to change what opens. An <a> goes
+       straight to another page. -->
+
+  <main>
+    <ul class="list">
+      <li>
+        <button type="button" aria-expanded="false" aria-controls="cubing">cubing</button>
+        <div class="more" id="cubing" hidden>i average 25 seconds and i’m trying to get under 20. i use <a href="/learncubing/">learn cubing</a> to practice.</div>
+      </li>
+      <li><a href="pages/crochet.html">crochet</a></li>
+      <li><a href="pages/photography.html">photography</a></li>
+      <li><a href="pages/writing.html">writing</a></li>
+      <li><a href="/lifefolders/">lifefolders</a></li>
+    </ul>
   </main>
 
-  <!-- Right-edge hover zone -->
-  <div class="nav-trigger" id="navTrigger" aria-hidden="true"></div>
+  <a class="github" href="https://github.com/ojasprabhune">github</a>
 
-  <!-- Hint arrow — fades in after 2s, dismissed once nav is discovered -->
-  <button class="nav-hint" id="navHint" aria-label="Open navigation">→</button>
+  <script src="js/list.js"></script>
+  <script src="js/drift.js"></script>
 
-  <!-- Glass nav — move mouse to right edge to reveal -->
-  <nav class="glass-nav" id="glassNav" aria-label="Site navigation">
-    <a href="pages/hobbies.html"  class="glass-box glass-surface">.hobbies</a>
-    <a href="pages/research.html" class="glass-box glass-surface">.research</a>
-    <a href="pages/about.html"    class="glass-box glass-surface">.folders</a>
-  </nav>
-
-  <script src="js/nav.js"></script>
-  <script src="js/grain.js"></script>
 </body>
 </html>

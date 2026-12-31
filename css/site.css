@@ -1,0 +1,114 @@
+/* The whole site's style: a black page, a small list in the middle, and one
+   big faint name drifting behind it. */
+
+:root {
+  --black: #000;
+  --white: #ededed;
+  --grey: #8c8c8c;
+  --name: #08123a; /* the drifting name. Lighter blue = easier to see. */
+  --display: "neue-haas-grotesk-display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text: "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --line: 40px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  color-scheme: dark;
+  background: var(--black);
+  color: var(--white);
+  font: 400 16px/1.6 var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--grey); }
+:focus-visible { outline: 1px solid var(--white); outline-offset: 3px; }
+
+
+/* The name. js/drift.js moves it. */
+
+.name {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  color: var(--name);
+  font: 500 clamp(44px, 8.4vw, 128px)/1 var(--display);
+  letter-spacing: -0.045em;
+  word-spacing: 0.08em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+
+/* The list. It starts high enough that its five lines sit in the middle, and
+   opening a line pushes down only what's below it. */
+
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(48px, calc(50vh - 2.5 * var(--line))) 24px 28px;
+  text-align: center;
+}
+
+.list { list-style: none; }
+.list > li > a, .list button, .github {
+  font: inherit;
+  line-height: var(--line);
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.list > li > a:hover, .list button:hover, .github:hover { color: var(--grey); }
+
+.more { max-width: 24rem; margin: 0 auto; padding: 2px 0 18px; color: var(--grey); }
+.more[hidden] { display: none; }
+.more a { color: var(--white); }
+.more a:hover { color: var(--grey); }
+
+.github { margin-top: auto; color: var(--grey); }
+.github:hover { color: var(--white); }
+
+
+/* The crochet, photography and writing pages, and a single blog */
+
+.page, .post { max-width: 36rem; margin: 0 auto; padding: 12vh 24px 96px; }
+.back { color: var(--grey); text-decoration: none; }
+.back:hover { color: var(--white); }
+.page h1 { font: inherit; margin: 3em 0 1.6em; }
+.empty { color: var(--grey); }
+
+/* Photos keep their own shape. */
+.photos { columns: 2; column-gap: 12px; }
+.photos img { width: 100%; margin-bottom: 12px; break-inside: avoid; }
+
+.posts { list-style: none; }
+.posts li { display: flex; justify-content: space-between; gap: 24px; line-height: var(--line); }
+.posts a { text-decoration: none; }
+.posts span { color: var(--grey); white-space: nowrap; }
+
+
+.post article { margin-top: 3em; }
+.post article > * + * { margin-top: 1.1em; }
+.post h1, .post h2, .post h3 { font: inherit; font-weight: 700; }
+.post article > * + h2, .post article > * + h3 { margin-top: 2.4em; }
+.post ul, .post ol { padding-left: 1.3em; }
+.post blockquote { padding-left: 1.3em; color: var(--grey); }
+.post code { font: 0.85em/1.6 ui-monospace, Menlo, monospace; }
+.post pre { overflow-x: auto; padding: 14px 18px; background: #151515; }
+.post table { border-collapse: collapse; }
+.post th, .post td { text-align: left; padding: 2px 28px 2px 0; vertical-align: top; }
+.post th { font-weight: 400; color: var(--grey); }
+.post hr { border: 0; height: 1em; }
