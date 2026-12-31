@@ -37,12 +37,17 @@
     link.href = frames[at];
   }
 
-  // Browsers slow a page's own timer to a crawl once you switch tabs, which is
-  // when the icon is most of what you see. A worker's timer keeps going.
-  try {
-    var code = 'setInterval(function () { postMessage(0); }, ' + MS_PER_FRAME + ');';
-    new Worker(URL.createObjectURL(new Blob([code]))).onmessage = next;
-  } catch (e) {
-    setInterval(next, MS_PER_FRAME);
-  }
+  // Some browsers (Search on Mac) only look for a new icon after the tag has
+  // changed and then sat still, so it is touched once and left alone briefly.
+  link.href = link.href;
+  setTimeout(function () {
+    // Browsers slow a page's own timer to a crawl once you switch tabs, which is
+    // when the icon is most of what you see. A worker's timer keeps going.
+    try {
+      var code = 'setInterval(function () { postMessage(0); }, ' + MS_PER_FRAME + ');';
+      new Worker(URL.createObjectURL(new Blob([code]))).onmessage = next;
+    } catch (e) {
+      setInterval(next, MS_PER_FRAME);
+    }
+  }, 1500);
 })();
